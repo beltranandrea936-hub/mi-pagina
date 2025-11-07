@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Ilusiones Industriales</title>
+    <link rel="stylesheet" href="../css/productos.css" type="text/css">
+</head>
+<body>
+    <iframe src="cabecera.html" width="100%" height="420px"></iframe>
+    
+    <main class="productos-contenedor">
+        <h2 class="titulo-seccion">Nuestros Productos</h2>
+        
+        <div class="categorias">
+            <button class="btn-categoria active" data-categoria="todos">Todos los productos</button>
+            <button class="btn-categoria" data-categoria="musica">Hechos con amor</button>
+            <button class="btn-categoria" data-categoria="accesorios">Regalos</button>
+        </div>
+        
+        <div class="grid-productos">
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/producto 1.jpeg" alt="Mazo de Pokémon TCG">
+                <div class="info-producto">
+                    <h3>Taza personalizada</h3>
+                    <p class="precio">30Bs</p>
+                    <p class="descripcion">Con fotos, frases especiales o diseños únicos para cada ocación.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/ROSA 1.jpg" alt="Sobre de Yu-Gi-Oh!">
+                <div class="info-producto">
+                    <h3>Rosas eternas</h3>
+                    <p class="precio">60bs</p>
+                    <p class="descripcion">variedad de rosas y flores personalizados.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/cajita.jpeg" alt="Guitarra eléctrica">
+                <div class="info-producto">
+                    <h3>Cajas sorpresa</h3>
+                    <p class="precio">50bs</p>
+                    <p class="descripcion">Con chocolates, peluvhes, globos y detalles personalizados según celebración.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/tarjeta 3.jpeg" alt="Fundas para cartas">
+                <div class="info-producto">
+                    <h3>Tarjetas</h3>
+                    <p class="precio">Desde 30bs</p>
+                    <p class="descripcion">Frases, dedicatorias personalizadas a gusto del cliente.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/cartel 3.jpeg" alt="Batería">
+                <div class="info-producto">
+                    <h3>Carteles</h3>
+                    <p class="precio">Deste 40bs</p>
+                    <p class="descripcion">Carteles para esa persona especial con dedicatorias, imagenes, frases personalizadas .</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/dessyuno.jpeg" alt="Figura de Kurt Cobain">
+                <div class="info-producto">
+                    <h3>Desayunos sorpresa</h3>
+                    <p class="precio">120bs</p>
+                    <p class="descripcion">Para ese dia especial sorprende a tu persona especial con un desayuno en la mañana.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <iframe src="pie.html" width="100%" height="380px"></iframe>
+    
+    <script>
+        // Filtrado de productos por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const botonesCategoria = document.querySelectorAll('.btn-categoria');
+            const productos = document.querySelectorAll('.producto');
+            
+            botonesCategoria.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    // Quitar clase active de todos los botones
+                    botonesCategoria.forEach(btn => btn.classList.remove('active'));
+                    // Añadir clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    const categoria = this.getAttribute('data-categoria');
+                    
+                    // Mostrar u ocultar productos según la categoría
+                    productos.forEach(producto => {
+                        if (categoria === 'todos' || producto.getAttribute('data-categoria') === categoria) {
+                            producto.style.display = 'block';
+                        } else {
+                            producto.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
